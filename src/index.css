@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.font-display { font-family: 'Fredoka One', cursive; }
+
+/* Confetti animation */
+@keyframes confetti-fall {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  top: -20px;
+  animation: confetti-fall linear forwards;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-shake { animation: shake 0.4s ease-in-out; }
+.animate-pop { animation: pop 0.3s ease-out; }
+
+/* Timer ring */
+@keyframes timer-drain {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 251; }
+}
+
+/* Gradient backgrounds */
+.bg-gradient-quiz {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Blur animation for image reveal */
+@keyframes blur-reveal {
+  from { filter: blur(20px); }
+  to { filter: blur(0px); }
+}
+
+.blur-reveal { animation: blur-reveal 30s linear forwards; }
+
+/* Glow effect */
+.glow-green { box-shadow: 0 0 20px rgba(34, 197, 94, 0.6); }
+.glow-red { box-shadow: 0 0 20px rgba(239, 68, 68, 0.6); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.4); border-radius: 3px; }
+
+/* Mobile safe area */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 16px); }
+
+/* Dark mode base */
+.dark body { background: #0f0f1a; }

@@ -1,0 +1,535 @@
+/**
+ * questions.js — 50 questions du jeu Devinette
+ *
+ * Format :
+ * {
+ *   id: number,
+ *   theme: "animaux" | "objets" | "films" | "pays" | "science" | "sport",
+ *   reponse: string,           // réponse en minuscules
+ *   indices: [string, string, string],  // 3 indices du moins au plus révélateur
+ *   type: "texte" | "image" | "audio",
+ *   emoji: string,             // emoji affiché en mode image/audio
+ *   imageUrl?: string,         // (optionnel) URL d'une image pour le mode image
+ *   explication: string,       // courte explication après la réponse
+ * }
+ *
+ * Pour ajouter des questions : dupliquer un objet, incrémenter l'id,
+ * choisir un thème, remplir les champs et ajouter à l'export.
+ */
+
+export const QUESTIONS = [
+  // ── ANIMAUX ────────────────────────────────────────────────────────────────
+  {
+    id: 1,
+    theme: "animaux",
+    reponse: "panda",
+    indices: ["Il est noir et blanc", "Il mange du bambou", "Il vit en Chine"],
+    type: "texte",
+    emoji: "🐼",
+    explication: "Le panda géant est le symbole du WWF et vit dans les forêts de bambou de Chine.",
+  },
+  {
+    id: 2,
+    theme: "animaux",
+    reponse: "dauphin",
+    indices: ["Je vis dans la mer", "Je suis très intelligent et joueur", "Je communique par sonar"],
+    type: "texte",
+    emoji: "🐬",
+    explication: "Les dauphins sont parmi les animaux les plus intelligents de la planète !",
+  },
+  {
+    id: 3,
+    theme: "animaux",
+    reponse: "girafe",
+    indices: ["J'ai un très long cou", "Je mange des feuilles en hauteur", "Je vis en Afrique"],
+    type: "texte",
+    emoji: "🦒",
+    explication: "La girafe est le plus grand animal terrestre, son cou peut mesurer 2 mètres !",
+  },
+  {
+    id: 4,
+    theme: "animaux",
+    reponse: "pieuvre",
+    indices: ["J'ai 8 bras", "Je peux changer de couleur", "Je projette de l'encre"],
+    type: "texte",
+    emoji: "🐙",
+    explication: "La pieuvre est très intelligente et peut ouvrir des bocaux !",
+  },
+  {
+    id: 5,
+    theme: "animaux",
+    reponse: "manchot",
+    indices: ["Je ne vole pas", "Je vis au pôle Sud", "Je nage très bien"],
+    type: "texte",
+    emoji: "🐧",
+    explication: "Les manchots sont d'excellents nageurs, ils peuvent plonger à 500 m de profondeur !",
+  },
+  {
+    id: 6,
+    theme: "animaux",
+    reponse: "cameleon",
+    indices: ["Je change de couleur", "J'ai une langue très longue", "Mes yeux bougent indépendamment"],
+    type: "texte",
+    emoji: "🦎",
+    explication: "Le caméléon change de couleur pour communiquer, pas seulement pour se camoufler !",
+  },
+  {
+    id: 7,
+    theme: "animaux",
+    reponse: "elephant",
+    indices: ["Je suis le plus grand animal terrestre", "J'ai une mémoire exceptionnelle", "J'ai une trompe"],
+    type: "texte",
+    emoji: "🐘",
+    explication: "Les éléphants se souviennent de chaque endroit où ils ont trouvé de l'eau !",
+  },
+  {
+    id: 8,
+    theme: "animaux",
+    reponse: "flamant",
+    indices: ["Je suis rose", "Je me tiens sur une patte", "Je vis dans des lacs salés"],
+    type: "texte",
+    emoji: "🦩",
+    explication: "Le flamant rose doit sa couleur aux algues et crevettes roses qu'il mange !",
+  },
+  {
+    id: 9,
+    theme: "animaux",
+    reponse: "kangourou",
+    indices: ["Je saute très haut", "Je porte mon bébé dans ma poche", "Je vis en Australie"],
+    type: "texte",
+    emoji: "🦘",
+    explication: "Un bébé kangourou naît aussi petit qu'un grain de raisin !",
+  },
+
+  // ── OBJETS ─────────────────────────────────────────────────────────────────
+  {
+    id: 10,
+    theme: "objets",
+    reponse: "boussole",
+    indices: ["Je t'aide à trouver ton chemin", "Mon aiguille pointe toujours vers le nord", "Je n'ai pas besoin de batterie"],
+    type: "texte",
+    emoji: "🧭",
+    explication: "La boussole fonctionne grâce au champ magnétique de la Terre !",
+  },
+  {
+    id: 11,
+    theme: "objets",
+    reponse: "sablier",
+    indices: ["Je mesure le temps", "J'utilise du sable", "On peut me retourner"],
+    type: "texte",
+    emoji: "⏳",
+    explication: "Les sabliers existent depuis l'Antiquité et servaient à mesurer le temps en mer !",
+  },
+  {
+    id: 12,
+    theme: "objets",
+    reponse: "telescope",
+    indices: ["Je sers à regarder loin", "Les astronomes l'utilisent", "Je peux voir les étoiles"],
+    type: "texte",
+    emoji: "🔭",
+    explication: "Galilée fut l'un des premiers à utiliser un télescope pour observer le ciel en 1609 !",
+  },
+  {
+    id: 13,
+    theme: "objets",
+    reponse: "parachute",
+    indices: ["Je ralentis la chute", "Je ressemble à un grand champignon", "Les soldats l'utilisent"],
+    type: "texte",
+    emoji: "🪂",
+    explication: "Le mot parachute vient de l'italien 'parare' (protéger) et 'chute' !",
+  },
+  {
+    id: 14,
+    theme: "objets",
+    reponse: "microscope",
+    indices: ["Je rends les petites choses visibles", "On le trouve en laboratoire", "Il permet de voir les microbes"],
+    type: "texte",
+    emoji: "🔬",
+    explication: "Un microscope moderne peut grossir jusqu'à 1000 fois la taille réelle !",
+  },
+  {
+    id: 15,
+    theme: "objets",
+    reponse: "accordeon",
+    indices: ["C'est un instrument de musique", "Je se comprime et s'étire", "On joue de la musette avec"],
+    type: "texte",
+    emoji: "🪗",
+    explication: "L'accordéon produit le son quand l'air passe sur des anches métalliques !",
+  },
+  {
+    id: 16,
+    theme: "objets",
+    reponse: "abaque",
+    indices: ["C'est un outil de calcul", "Il existe depuis l'Antiquité", "Il utilise des boules sur des tiges"],
+    type: "texte",
+    emoji: "🧮",
+    explication: "L'abaque est l'ancêtre de la calculatrice, encore utilisé dans certains pays !",
+  },
+  {
+    id: 17,
+    theme: "objets",
+    reponse: "lanterne",
+    indices: ["Elle éclaire dans le noir", "Elle utilise une bougie ou de l'huile", "Elle est souvent en métal avec du verre"],
+    type: "texte",
+    emoji: "🏮",
+    explication: "Avant l'électricité, les lanternes permettaient d'éclairer les rues !",
+  },
+  {
+    id: 18,
+    theme: "objets",
+    reponse: "globe",
+    indices: ["C'est une sphère", "Elle représente la Terre", "On la trouve souvent sur les bureaux"],
+    type: "texte",
+    emoji: "🌍",
+    explication: "Le premier globe terrestre connu a été créé en 1492 par Martin Behaim !",
+  },
+
+  // ── FILMS ──────────────────────────────────────────────────────────────────
+  {
+    id: 19,
+    theme: "films",
+    reponse: "titanic",
+    indices: ["Un paquebot coule", "Film de 1997 de James Cameron", "La phrase culte : 'Je suis le roi du monde !'"],
+    type: "texte",
+    emoji: "🚢",
+    explication: "Titanic a remporté 11 Oscars dont celui du Meilleur Film en 1998 !",
+  },
+  {
+    id: 20,
+    theme: "films",
+    reponse: "avatar",
+    indices: ["Sur une planète bleue", "Les habitants sont appelés Na'vi", "Film de James Cameron en 2009"],
+    type: "texte",
+    emoji: "💙",
+    explication: "Avatar est le film le plus rentable de l'histoire du cinéma !",
+  },
+  {
+    id: 21,
+    theme: "films",
+    reponse: "shrek",
+    indices: ["Un ogre vert", "Il vit dans un marécage", "Son meilleur ami est un âne"],
+    type: "texte",
+    emoji: "👹",
+    explication: "Shrek est sorti en 2001 et a gagné l'Oscar du meilleur film d'animation !",
+  },
+  {
+    id: 22,
+    theme: "films",
+    reponse: "frozen",
+    indices: ["Une reine des neiges", "La chanson 'Let It Go'", "Film d'animation Disney 2013"],
+    type: "texte",
+    emoji: "❄️",
+    explication: "La Reine des Neiges est inspirée du conte 'La Reine des Neiges' d'Andersen !",
+  },
+  {
+    id: 23,
+    theme: "films",
+    reponse: "inception",
+    indices: ["On entre dans les rêves", "Film de Christopher Nolan", "La toupie qui tourne à la fin..."],
+    type: "texte",
+    emoji: "🌀",
+    explication: "Inception a demandé 10 ans de préparation à Christopher Nolan !",
+  },
+  {
+    id: 24,
+    theme: "films",
+    reponse: "coco",
+    indices: ["Une fête des morts mexicaine", "Un garçon veut devenir musicien", "Film Pixar avec des squelettes colorés"],
+    type: "texte",
+    emoji: "💀",
+    explication: "Coco est inspiré du Día de los Muertos, tradition mexicaine très colorée !",
+  },
+  {
+    id: 25,
+    theme: "films",
+    reponse: "interstellar",
+    indices: ["Voyage dans l'espace", "Un père cherche une planète habitable", "Film de Nolan avec des trous noirs"],
+    type: "texte",
+    emoji: "🌌",
+    explication: "Les effets visuels du trou noir dans Interstellar sont basés sur de vraies équations !",
+  },
+  {
+    id: 26,
+    theme: "films",
+    reponse: "ratatouille",
+    indices: ["Un rat cuisinier", "À Paris", "Film Pixar dans un restaurant"],
+    type: "texte",
+    emoji: "🐭",
+    explication: "Ratatouille est aussi un plat provençal traditionnel à base de légumes !",
+  },
+  {
+    id: 27,
+    theme: "films",
+    reponse: "matrix",
+    indices: ["La pilule rouge ou bleue", "Tout est une simulation", "Film de 1999 avec Keanu Reeves"],
+    type: "texte",
+    emoji: "💊",
+    explication: "Matrix a révolutionné les effets spéciaux avec le 'bullet time' !",
+  },
+
+  // ── PAYS ───────────────────────────────────────────────────────────────────
+  {
+    id: 28,
+    theme: "pays",
+    reponse: "japon",
+    indices: ["Pays du Soleil Levant", "Les samouraïs y vivaient", "Tokyo est sa capitale"],
+    type: "texte",
+    emoji: "🗾",
+    explication: "Le Japon est un archipel de plus de 6000 îles dans l'océan Pacifique !",
+  },
+  {
+    id: 29,
+    theme: "pays",
+    reponse: "brésil",
+    indices: ["Le plus grand pays d'Amérique du Sud", "La forêt amazonienne y est", "Champion du monde de football 5 fois"],
+    type: "texte",
+    emoji: "🌿",
+    explication: "Le Brésil abrite 60% de la forêt amazonienne, poumon de la Terre !",
+  },
+  {
+    id: 30,
+    theme: "pays",
+    reponse: "egypte",
+    indices: ["Les pyramides s'y trouvent", "Le Nil le traverse", "Les pharaons le gouvernaient"],
+    type: "texte",
+    emoji: "🏛️",
+    explication: "Les pyramides de Gizeh ont été construites il y a plus de 4500 ans !",
+  },
+  {
+    id: 31,
+    theme: "pays",
+    reponse: "australie",
+    indices: ["C'est aussi un continent", "Les kangourous y vivent", "Sydney est sa plus grande ville"],
+    type: "texte",
+    emoji: "🦘",
+    explication: "L'Australie est le seul pays qui occupe un continent entier !",
+  },
+  {
+    id: 32,
+    theme: "pays",
+    reponse: "inde",
+    indices: ["1,4 milliard d'habitants", "Le Taj Mahal s'y trouve", "Bollywood y est"],
+    type: "texte",
+    emoji: "🕌",
+    explication: "L'Inde est la plus grande démocratie du monde avec 1,4 milliard d'habitants !",
+  },
+  {
+    id: 33,
+    theme: "pays",
+    reponse: "canada",
+    indices: ["Le pays le plus grand au monde après la Russie", "Il fait très froid en hiver", "L'érable est son symbole"],
+    type: "texte",
+    emoji: "🍁",
+    explication: "Le Canada a la plus grande densité de lacs au monde !",
+  },
+  {
+    id: 34,
+    theme: "pays",
+    reponse: "grèce",
+    indices: ["Berceau de la démocratie", "Les Jeux Olympiques y sont nés", "Athènes est sa capitale"],
+    type: "texte",
+    emoji: "🏛️",
+    explication: "Les premiers Jeux Olympiques ont eu lieu en Grèce en 776 avant J.-C. !",
+  },
+  {
+    id: 35,
+    theme: "pays",
+    reponse: "russie",
+    indices: ["Le plus grand pays du monde", "Il s'étend sur 11 fuseaux horaires", "Moscou est sa capitale"],
+    type: "texte",
+    emoji: "🎭",
+    explication: "La Russie couvre 1/8 des terres émergées de la planète !",
+  },
+  {
+    id: 36,
+    theme: "pays",
+    reponse: "islande",
+    indices: ["Île nordique avec des geysers", "Les aurores boréales y sont visibles", "Très peu d'habitants"],
+    type: "texte",
+    emoji: "🌋",
+    explication: "L'Islande produit 100% de son électricité à partir d'énergies renouvelables !",
+  },
+
+  // ── SCIENCE ────────────────────────────────────────────────────────────────
+  {
+    id: 37,
+    theme: "science",
+    reponse: "gravite",
+    indices: ["C'est ce qui te fait tomber", "Newton l'a compris en voyant une pomme", "Elle maintient la Lune en orbite"],
+    type: "texte",
+    emoji: "🍎",
+    explication: "La gravité est une des 4 forces fondamentales de l'Univers !",
+  },
+  {
+    id: 38,
+    theme: "science",
+    reponse: "photosynthèse",
+    indices: ["Les plantes font ça", "Elles utilisent la lumière du soleil", "Elles transforment le CO2 en oxygène"],
+    type: "texte",
+    emoji: "🌿",
+    explication: "La photosynthèse produit l'oxygène que nous respirons !",
+  },
+  {
+    id: 39,
+    theme: "science",
+    reponse: "adn",
+    indices: ["Il porte notre code génétique", "Il ressemble à une double hélice", "Chaque cellule du corps en contient"],
+    type: "texte",
+    emoji: "🧬",
+    explication: "L'ADN humain déroulé ferait 2 mètres de long dans chaque cellule !",
+  },
+  {
+    id: 40,
+    theme: "science",
+    reponse: "volcan",
+    indices: ["Il crache de la lave", "C'est une montagne", "Il peut endormir pendant des siècles"],
+    type: "texte",
+    emoji: "🌋",
+    explication: "Le volcan le plus haut de la Terre est le Mauna Kea à Hawaï (10 km depuis les fonds marins) !",
+  },
+  {
+    id: 41,
+    theme: "science",
+    reponse: "eclipse",
+    indices: ["Un astre en cache un autre", "On porte des lunettes spéciales pour la regarder", "Il y en a de solaires et de lunaires"],
+    type: "texte",
+    emoji: "🌑",
+    explication: "Une éclipse solaire totale dure au maximum 7 minutes 32 secondes !",
+  },
+  {
+    id: 42,
+    theme: "science",
+    reponse: "atome",
+    indices: ["C'est la plus petite brique de matière", "Il a un noyau et des électrons", "Invisible à l'œil nu"],
+    type: "texte",
+    emoji: "⚛️",
+    explication: "Un atome est tellement petit que 10 millions d'atomes côte à côte feraient 1 mm !",
+  },
+  {
+    id: 43,
+    theme: "science",
+    reponse: "tornade",
+    indices: ["C'est un phénomène météo violent", "Elle tourne en spirale", "Elle aspire tout sur son passage"],
+    type: "texte",
+    emoji: "🌪️",
+    explication: "Une tornade peut atteindre 500 km/h et dévaster tout sur son passage !",
+  },
+
+  // ── SPORT ──────────────────────────────────────────────────────────────────
+  {
+    id: 44,
+    theme: "sport",
+    reponse: "rugby",
+    indices: ["On court avec un ballon ovale", "On peut faire des placages", "Les All Blacks y excellent"],
+    type: "texte",
+    emoji: "🏉",
+    explication: "Le rugby doit son nom à la ville de Rugby en Angleterre où il a été inventé !",
+  },
+  {
+    id: 45,
+    theme: "sport",
+    reponse: "tennis",
+    indices: ["On joue avec une raquette", "Le terrain s'appelle un court", "Wimbledon est un tournoi célèbre"],
+    type: "texte",
+    emoji: "🎾",
+    explication: "À Wimbledon, les joueurs doivent porter du blanc presque exclusivement !",
+  },
+  {
+    id: 46,
+    theme: "sport",
+    reponse: "natation",
+    indices: ["On pratique ça dans l'eau", "Il y a plusieurs nages : crawl, brasse...", "Michael Phelps y a gagné 23 médailles d'or"],
+    type: "texte",
+    emoji: "🏊",
+    explication: "Michael Phelps est l'athlète le plus médaillé de l'histoire des Jeux Olympiques !",
+  },
+  {
+    id: 47,
+    theme: "sport",
+    reponse: "escrime",
+    indices: ["On se bat avec une épée", "Il faut porter un masque", "C'est un sport olympique"],
+    type: "texte",
+    emoji: "🤺",
+    explication: "L'escrime est l'un des rares sports présents à tous les Jeux Olympiques modernes !",
+  },
+  {
+    id: 48,
+    theme: "sport",
+    reponse: "cyclisme",
+    indices: ["On roule vite sur deux roues", "Le Tour de France en fait partie", "Tadej Pogačar y est champion"],
+    type: "texte",
+    emoji: "🚴",
+    explication: "Le Tour de France fait environ 3 500 km sur 21 étapes chaque année !",
+  },
+  {
+    id: 49,
+    theme: "sport",
+    reponse: "boxe",
+    indices: ["On porte des gants", "On combat dans un ring", "On compte jusqu'à 10 quand on tombe"],
+    type: "texte",
+    emoji: "🥊",
+    explication: "La boxe est l'un des sports de combat les plus anciens, pratiqué depuis l'Antiquité !",
+  },
+  {
+    id: 50,
+    theme: "sport",
+    reponse: "golf",
+    indices: ["On frappe une petite balle blanche", "L'objectif est de faire le moins de coups possible", "Les terrains sont immenses et verts"],
+    type: "texte",
+    emoji: "⛳",
+    explication: "Un parcours de golf standard compte 18 trous sur environ 6 km !",
+  },
+];
+
+/** Retourne les questions filtrées par thème, mélangées */
+export function getQuestionsByTheme(theme) {
+  const filtered = theme === "all"
+    ? [...QUESTIONS]
+    : QUESTIONS.filter(q => q.theme === theme);
+  return shuffleArray(filtered);
+}
+
+/** Retourne les thèmes uniques disponibles */
+export const THEMES = [
+  { id: "all",     label: "Tout",     emoji: "🎲", color: "from-purple-500 to-pink-500" },
+  { id: "animaux", label: "Animaux",  emoji: "🐾", color: "from-green-400 to-teal-500" },
+  { id: "objets",  label: "Objets",   emoji: "📦", color: "from-blue-400 to-cyan-500" },
+  { id: "films",   label: "Films",    emoji: "🎬", color: "from-red-400 to-orange-500" },
+  { id: "pays",    label: "Pays",     emoji: "🌍", color: "from-yellow-400 to-amber-500" },
+  { id: "science", label: "Science",  emoji: "🔬", color: "from-indigo-400 to-violet-500" },
+  { id: "sport",   label: "Sport",    emoji: "🏆", color: "from-pink-400 to-rose-500" },
+];
+
+/** Modes de jeu */
+export const MODES = [
+  {
+    id: "indices",
+    label: "Devine le mot",
+    description: "3 indices + 30 secondes",
+    emoji: "💡",
+    color: "from-violet-500 to-purple-600",
+  },
+  {
+    id: "image",
+    label: "Devine l'image",
+    description: "L'image se dévoile peu à peu",
+    emoji: "🖼️",
+    color: "from-rose-500 to-pink-600",
+  },
+  {
+    id: "description",
+    label: "Devine la description",
+    description: "Indices sonores et textuels",
+    emoji: "🎭",
+    color: "from-amber-500 to-orange-600",
+  },
+];
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
